@@ -68,18 +68,19 @@ class LinkedList {
         return tail_->value;
     }
 
-    const bool empty() {
+    bool empty() const {
         return size_ == 0;
     }
 
-    const void print() {
+    void print() const {
         Node* it = head_;
         while(it != nullptr) {
-            std::cout << std::to_string(it->value) << std::endl;
+            std::cout << it->value << std::endl;
             it = it->next;
         }
     }
 
+    // Pop on empty does nothing
     void pop_front() {
         if (head_ != nullptr) {
             if (size_ == 1) {
@@ -96,6 +97,8 @@ class LinkedList {
         }
     }
 
+    // Pop on empty does nothing
+    // Time complexity is O(n) because nodes only point forward which makes me iterate through entire list to get the node before tail_.
     void pop_back() {
         if (tail_ != nullptr) {
             if (size_ == 1)
@@ -192,6 +195,24 @@ void testBasics() {
     list1.print();
 }
 
+void testEdgeSizes() {
+    std::cout << "Exercise 1: edge sizes" << std::endl;
+
+    {
+        LinkedList<int> empty;
+        check(empty.size() == 0 && empty.empty(), "empty list");
+    }
+
+    {
+        LinkedList<int> one;
+        one.push_back(42);
+        check(one.size() == 1 && one.front() == 42 && one.back() == 42,
+              "one element: front and back are the same");
+    }
+
+    check(true, "empty and one-element lists destroyed without crashing");
+}
+
 void testRemovalAndSafeAccess() {
     std::cout << "Exercise 2: removal and safe access" << std::endl;
 
@@ -278,6 +299,7 @@ int main() {
     testBasics();
     testRemovalAndSafeAccess();
     testAtAndClear();
+    testEdgeSizes();
 
     
     return g_failures == 0 ? 0 : 1;
